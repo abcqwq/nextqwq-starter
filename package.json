@@ -2,7 +2,7 @@
   "name": "abcqwq-next-starter",
   "version": "0.1.0",
   "private": true,
-  "description": "Opinionated Next.js starter with TypeScript and styled-components",
+  "description": "Personal Next.js UI starter with TypeScript, CSS Modules, and Base UI",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/abcqwq/nextqwq-starter.git"
@@ -24,19 +24,16 @@
     "check": "npm run lint && npm run typecheck"
   },
   "dependencies": {
-    "@tanstack/react-query": "^5.90.5",
-    "axios": "^1.4.0",
-    "js-cookie": "^3.0.5",
+    "@base-ui/react": "^1.9.0",
+    "clsx": "^2.1.1",
     "lucide-react": "^0.552.0",
     "next": "15.5.5",
+    "next-themes": "^0.4.6",
     "react": "19.1.0",
-    "react-dom": "19.1.0",
-    "styled-components": "^6.1.19",
-    "zod": "^4.1.12"
+    "react-dom": "19.1.0"
   },
   "devDependencies": {
     "@biomejs/biome": "2.2.0",
-    "@types/js-cookie": "^3.0.6",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

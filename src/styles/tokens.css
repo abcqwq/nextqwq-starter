@@ -1,0 +1,91 @@
+:root {
+  /* Surfaces */
+  --color-bg-1: hsl(0deg 0% 96%);
+  --color-bg-2: hsl(0deg 0% 98%);
+  --color-bg-3: hsl(0deg 0% 100%);
+  --color-bg-4: hsl(0deg 0% 93%);
+
+  /* Text */
+  --color-text-0: hsl(0deg 0% 4%);
+  --color-text-1: hsl(0deg 0% 12%);
+  --color-text-2: hsl(0deg 0% 42%);
+  --color-text-3: hsl(0deg 0% 56%);
+
+  /* Borders & Highlights */
+  --color-border: hsl(0deg 0% 86%);
+  --color-border-hover: hsl(0deg 0% 74%);
+  --color-highlight: hsl(0deg 0% 100% / 0.8);
+  --color-backdrop: hsl(0deg 0% 0% / 0.35);
+
+  /* Accent & Focus */
+  --color-accent: hsl(222deg 90% 54%);
+  --color-accent-hover: hsl(222deg 90% 48%);
+  --color-accent-contrast: hsl(0deg 0% 100%);
+  --color-focus: hsl(222deg 90% 54%);
+
+  /* Layered Shadows (light mode) */
+  --shadow-s:
+    0 1px 2px hsl(0deg 0% 0% / 0.06), 0 1px 1px hsl(0deg 0% 0% / 0.04);
+  --shadow-m:
+    0 2px 4px hsl(0deg 0% 0% / 0.07), 0 4px 10px hsl(0deg 0% 0% / 0.05);
+  --shadow-l:
+    0 4px 8px hsl(0deg 0% 0% / 0.08), 0 12px 24px hsl(0deg 0% 0% / 0.08);
+
+  /* Radii */
+  --radius-xs: 0.25rem;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
+  --radius-full: 9999px;
+
+  /* Motion & Easing (Emil Kowalski tokens) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+
+  --duration-fast: 150ms;
+  --duration-normal: 200ms;
+  --duration-slow: 280ms;
+
+  /* Layout */
+  --container-max: 48rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --color-bg-1: hsl(0deg 0% 4%);
+  --color-bg-2: hsl(0deg 0% 8%);
+  --color-bg-3: hsl(0deg 0% 12%);
+  --color-bg-4: hsl(0deg 0% 18%);
+
+  /* Text */
+  --color-text-0: hsl(0deg 0% 100%);
+  --color-text-1: hsl(0deg 0% 93%);
+  --color-text-2: hsl(0deg 0% 65%);
+  --color-text-3: hsl(0deg 0% 48%);
+
+  /* Borders & Highlights */
+  --color-border: hsl(0deg 0% 20%);
+  --color-border-hover: hsl(0deg 0% 32%);
+  --color-highlight: hsl(0deg 0% 100% / 0.14);
+  --color-backdrop: hsl(0deg 0% 0% / 0.6);
+
+  /* Accent & Focus */
+  --color-accent: hsl(217deg 92% 62%);
+  --color-accent-hover: hsl(217deg 92% 68%);
+  --color-accent-contrast: hsl(0deg 0% 100%);
+  --color-focus: hsl(217deg 92% 62%);
+
+  /* Inset Highlight + Layered Shadows (dark mode) */
+  --shadow-s:
+    inset 0 1px 0 hsl(0deg 0% 100% / 0.08), 0 1px 2px hsl(0deg 0% 0% / 0.35), 0
+    2px 4px hsl(0deg 0% 0% / 0.2);
+  --shadow-m:
+    inset 0 1px 0 hsl(0deg 0% 100% / 0.12), 0 2px 6px hsl(0deg 0% 0% / 0.4), 0
+    6px 14px hsl(0deg 0% 0% / 0.25);
+  --shadow-l:
+    inset 0 1px 0 hsl(0deg 0% 100% / 0.16), 0 6px 12px hsl(0deg 0% 0% / 0.45), 0
+    16px 32px hsl(0deg 0% 0% / 0.35);
+}

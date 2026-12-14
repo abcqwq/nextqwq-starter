@@ -1,34 +1,28 @@
 import type { Metadata } from 'next';
 import '@/app/globals.css';
 
-import StyledComponentsRegistry from '@/styled-components/registry';
-import QueryProvider from '@/providers/QueryProvider';
-
-import { getThemePreference } from '@/utils/theme';
+import { displayFont, sansFont } from '@/fonts';
 import { ThemeProvider } from '@/providers/ThemeProvider';
-import { baseFont } from '@/fonts';
 
 export const metadata: Metadata = {
-  title: 'qwq next starter',
+  title: 'nextqwq starter',
   description:
-    'A starter template for Next.js with TypeScript, Styled-Components, and React Query.'
+    'Personal Next.js UI starter with CSS Modules, design tokens, and Base UI.'
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const [theme, colors] = await getThemePreference();
-
   return (
-    <html lang="en" style={colors as React.CSSProperties}>
-      <body className={baseFont.className}>
-        <StyledComponentsRegistry>
-          <QueryProvider>
-            <ThemeProvider initialTheme={theme}>{children}</ThemeProvider>
-          </QueryProvider>
-        </StyledComponentsRegistry>
+    <html
+      lang="en"
+      className={`${sansFont.variable} ${displayFont.variable}`}
+      suppressHydrationWarning
+    >
+      <body>
+        <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>
   );

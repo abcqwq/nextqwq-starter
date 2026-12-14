@@ -1,28 +1,32 @@
-/* 1. Use a more-intuitive box-sizing model */
+@import "../styles/tokens.css";
+
+/* 1. Box-sizing & margin reset (Josh W. Comeau) */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
-/* 2. Remove default margin */
 * {
   margin: 0;
 }
 
+/* 2. Document defaults */
+html {
+  min-height: 100dvh;
+  color-scheme: light;
+}
+
 body {
-  /* 3. Add accessible line-height */
+  min-height: 100dvh;
+  background-color: var(--color-bg-1);
+  color: var(--color-text-1);
+  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
   line-height: 1.5;
-  /* 4. Improve text rendering */
   -webkit-font-smoothing: antialiased;
 }
 
-html {
-  position: relative;
-  min-height: 100dvh;
-}
-
-/* 5. Improve media defaults */
+/* 3. Media defaults */
 img,
 picture,
 video,
@@ -32,15 +36,15 @@ svg {
   max-width: 100%;
 }
 
-/* 6. Inherit fonts for form controls */
+/* 4. Form & typography defaults */
 input,
 button,
 textarea,
 select {
   font: inherit;
+  color: inherit;
 }
 
-/* 7. Avoid text overflows */
 p,
 h1,
 h2,
@@ -51,10 +55,10 @@ h6 {
   overflow-wrap: break-word;
 }
 
-/* 8. Improve line wrapping */
 p {
   text-wrap: pretty;
 }
+
 h1,
 h2,
 h3,
@@ -64,17 +68,26 @@ h6 {
   text-wrap: balance;
 }
 
-/*
-  9. Create a root stacking context
-*/
+/* 5. Focus & accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* 6. Root stacking context (needed for Base UI portals) */
 #root,
 #__next {
   isolation: isolate;
 }
 
-/*
-  Custom Global Styles
-*/
-* {
-  transition: background-color 0.25s ease-in, color 0.25s ease-in;
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0.01ms;
+    --duration-normal: 0.01ms;
+    --duration-slow: 0.01ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
 }

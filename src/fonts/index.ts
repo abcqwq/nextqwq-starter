@@ -1,11 +1,12 @@
-import { Inter, Corben } from 'next/font/google';
+import { Corben, Inter } from 'next/font/google';
 
-export const baseFont = Inter({
+export const sansFont = Inter({
   subsets: ['latin'],
-  weight: ['400']
+  variable: '--font-sans'
 });
 
-export const corben = Corben({
+export const displayFont = Corben({
   subsets: ['latin'],
-  weight: ['400']
+  weight: ['400', '700'],
+  variable: '--font-display'
 });

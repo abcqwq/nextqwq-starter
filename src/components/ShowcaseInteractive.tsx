@@ -4,20 +4,54 @@ import {
   Accordion,
   type AccordionItemData,
   Button,
+  Card,
   DialogClose,
   DialogContent,
   DialogRoot,
   DialogTrigger,
+  Input,
   PopoverClose,
   PopoverContent,
   PopoverRoot,
   PopoverTrigger,
+  Select,
+  type SelectOption,
+  Switch,
+  type TabItem,
+  Tabs,
   TooltipContent,
   TooltipProvider,
   TooltipRoot,
   TooltipTrigger
 } from '@/components/ui';
 import styles from '@/app/page.module.css';
+
+const selectOptions: SelectOption[] = [
+  { value: 'system', label: 'System' },
+  { value: 'light', label: 'Light' },
+  { value: 'dark', label: 'Dark' }
+];
+
+const tabItems: TabItem[] = [
+  {
+    value: 'overview',
+    label: 'Overview',
+    content:
+      'CSS Modules for zero-runtime styling, Base UI for accessible behavior, and Motion springs where physical weight matters.'
+  },
+  {
+    value: 'tokens',
+    label: 'Tokens',
+    content:
+      'Translucent hairlines, diffused shadows, frosted glass layers, and size-aware optical tracking.'
+  },
+  {
+    value: 'motion',
+    label: 'Motion',
+    content:
+      'Critically damped springs (bounce: 0) on dialogs, snappy ease-out transitions on popovers, and reduced-motion fallbacks.'
+  }
+];
 
 const accordionItems: AccordionItemData[] = [
   {
@@ -30,19 +64,38 @@ const accordionItems: AccordionItemData[] = [
     value: 'primitives',
     title: 'Why Base UI for primitives?',
     content:
-      'Accessible focus management, keyboard navigation, and built-in data-starting-style / --transform-origin hooks for crisp CSS transitions.'
+      'Accessible focus management, keyboard navigation, and built-in data-starting-style / --transform-origin hooks.'
   },
   {
     value: 'motion',
-    title: 'How is motion tuned?',
+    title: 'Where does Motion fit?',
     content:
-      'Fast ease-out curves under 300ms, scale(0.97) press feedback, transform-origin-aware popovers, and reduced-motion support.'
+      'Used selectively for critically-damped springs where physical weight and interruptibility matter; simple hovers stay pure CSS.'
   }
 ];
 
 export function ShowcaseInteractive() {
   return (
     <>
+      <section className={styles.section}>
+        <h2 className={styles.sectionLabel}>Controls</h2>
+        <Card surface="2" shadow="sm" padding="lg">
+          <div className={styles.controlsGrid}>
+            <Input placeholder="Workspace name…" aria-label="Workspace name" />
+            <Select options={selectOptions} defaultValue="system" />
+            <label htmlFor="notifications-switch" className={styles.switchRow}>
+              <span>Notifications</span>
+              <Switch id="notifications-switch" defaultChecked />
+            </label>
+          </div>
+        </Card>
+      </section>
+
+      <section className={styles.section}>
+        <h2 className={styles.sectionLabel}>Navigation</h2>
+        <Tabs items={tabItems} />
+      </section>
+
       <section className={styles.section}>
         <h2 className={styles.sectionLabel}>Overlays &amp; Feedback</h2>
         <TooltipProvider>
@@ -52,8 +105,8 @@ export function ShowcaseInteractive() {
                 Open Dialog
               </DialogTrigger>
               <DialogContent
-                title="Base UI Dialog"
-                description="Focus-trapped, Escape-dismissible, and animated with CSS @starting-style."
+                title="Base UI + Motion Spring"
+                description="Frosted glass surface with a critically-damped spring (bounce: 0)."
                 footer={
                   <>
                     <DialogClose render={<Button variant="ghost" />}>
@@ -66,8 +119,8 @@ export function ShowcaseInteractive() {
                 }
               >
                 <p>
-                  No manual exit-delay timers or hand-rolled portal hacks.
-                  Keyboard and screen-reader behavior come out of the box.
+                  Keyboard focus trapping, Escape dismissal, and soft backdrop
+                  blur come out of the box.
                 </p>
               </DialogContent>
             </DialogRoot>
@@ -77,18 +130,12 @@ export function ShowcaseInteractive() {
                 Open Popover
               </PopoverTrigger>
               <PopoverContent>
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '0.625rem'
-                  }}
-                >
-                  <p style={{ fontSize: '0.875rem' }}>
-                    Scales from <code>var(--transform-origin)</code> so it
-                    emerges directly from its trigger.
+                <div className={styles.popoverBody}>
+                  <p>
+                    Scales from <code>var(--transform-origin)</code> with a
+                    frosted glass surface.
                   </p>
-                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                  <div className={styles.popoverFooter}>
                     <PopoverClose render={<Button size="sm" variant="ghost" />}>
                       Dismiss
                     </PopoverClose>

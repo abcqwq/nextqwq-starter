@@ -20,6 +20,7 @@ export function ThemeToggle() {
       variant="secondary"
       size="sm"
       onClick={() => setTheme(isDark ? 'light' : 'dark')}
+      style={{ minWidth: '5.25rem' }}
       aria-label={
         mounted
           ? `Switch to ${isDark ? 'light' : 'dark'} theme`

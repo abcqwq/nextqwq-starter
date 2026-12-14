@@ -1,6 +1,5 @@
 @import "../styles/tokens.css";
 
-/* 1. Box-sizing & margin reset (Josh W. Comeau) */
 *,
 *::before,
 *::after {
@@ -11,22 +10,24 @@
   margin: 0;
 }
 
-/* 2. Document defaults */
 html {
   min-height: 100dvh;
   color-scheme: light;
+  scrollbar-gutter: stable;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 body {
   min-height: 100dvh;
   background-color: var(--color-bg-1);
   color: var(--color-text-1);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family:
+    -apple-system, BlinkMacSystemFont, var(--font-sans), system-ui, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 3. Media defaults */
 img,
 picture,
 video,
@@ -36,7 +37,6 @@ svg {
   max-width: 100%;
 }
 
-/* 4. Form & typography defaults */
 input,
 button,
 textarea,
@@ -66,15 +66,14 @@ h4,
 h5,
 h6 {
   text-wrap: balance;
+  letter-spacing: -0.02em;
 }
 
-/* 5. Focus & accessibility */
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
-/* 6. Root stacking context (needed for Base UI portals) */
 #root,
 #__next {
   isolation: isolate;
@@ -89,5 +88,13 @@ h6 {
 
   html {
     scroll-behavior: auto;
+  }
+}
+
+/* biome-ignore lint/correctness/noUnknownMediaFeatureName: progressive enhancement for reduced transparency */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --color-glass: var(--color-bg-2);
+    --blur-glass: none;
   }
 }

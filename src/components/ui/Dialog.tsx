@@ -26,32 +26,34 @@ export function DialogContent({
   return (
     <BaseDialog.Portal>
       <BaseDialog.Backdrop className={styles.backdrop} />
-      <BaseDialog.Popup className={clsx(styles.popup, className)}>
-        {(title || description) && (
-          <div className={styles.header}>
-            <div>
-              {title && (
-                <BaseDialog.Title className={styles.title}>
-                  {title}
-                </BaseDialog.Title>
-              )}
-              {description && (
-                <BaseDialog.Description className={styles.description}>
-                  {description}
-                </BaseDialog.Description>
-              )}
+      <BaseDialog.Viewport className={styles.viewport}>
+        <BaseDialog.Popup className={clsx(styles.popup, className)}>
+          {(title || description) && (
+            <div className={styles.header}>
+              <div>
+                {title && (
+                  <BaseDialog.Title className={styles.title}>
+                    {title}
+                  </BaseDialog.Title>
+                )}
+                {description && (
+                  <BaseDialog.Description className={styles.description}>
+                    {description}
+                  </BaseDialog.Description>
+                )}
+              </div>
+              <BaseDialog.Close
+                className={styles.closeButton}
+                aria-label="Close dialog"
+              >
+                <X size={15} />
+              </BaseDialog.Close>
             </div>
-            <BaseDialog.Close
-              className={styles.closeButton}
-              aria-label="Close dialog"
-            >
-              <X size={16} />
-            </BaseDialog.Close>
-          </div>
-        )}
-        <div className={styles.body}>{children}</div>
-        {footer && <div className={styles.footer}>{footer}</div>}
-      </BaseDialog.Popup>
+          )}
+          <div className={styles.body}>{children}</div>
+          {footer && <div className={styles.footer}>{footer}</div>}
+        </BaseDialog.Popup>
+      </BaseDialog.Viewport>
     </BaseDialog.Portal>
   );
 }

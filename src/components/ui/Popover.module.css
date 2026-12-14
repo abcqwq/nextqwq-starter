@@ -7,9 +7,10 @@
   max-width: 20rem;
   padding: 0.875rem;
   border-radius: var(--radius-md);
-  background-color: var(--color-bg-3);
+  background-color: var(--color-glass);
+  backdrop-filter: var(--blur-glass);
   border: 1px solid var(--color-border);
-  box-shadow: var(--shadow-m);
+  box-shadow: var(--color-highlight), var(--shadow-m);
   transform-origin: var(--transform-origin);
   transform: scale(1);
   opacity: 1;

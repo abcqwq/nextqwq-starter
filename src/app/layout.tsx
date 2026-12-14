@@ -1,8 +1,16 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import '@/app/globals.css';
 
 import { displayFont, sansFont } from '@/fonts';
 import { ThemeProvider } from '@/providers/ThemeProvider';
+
+export const viewport: Viewport = {
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f3f5f8' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d0e12' }
+  ]
+};
 
 export const metadata: Metadata = {
   title: 'nextqwq starter',

@@ -25,7 +25,12 @@
   font-weight: 500;
   color: var(--color-text-1);
   cursor: pointer;
+  user-select: none;
   transition: background-color var(--duration-fast) ease;
+}
+
+.trigger:active {
+  background-color: var(--color-bg-3);
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -46,13 +51,17 @@
 
 .panel {
   height: var(--accordion-panel-height);
+  opacity: 1;
   overflow: hidden;
-  transition: height var(--duration-normal) var(--ease-out);
+  transition:
+    height var(--duration-normal) var(--ease-out),
+    opacity var(--duration-normal) var(--ease-out);
 }
 
 .panel[data-starting-style],
 .panel[data-ending-style] {
   height: 0;
+  opacity: 0;
 }
 
 .panelInner {

@@ -1,5 +1,6 @@
 .avatar {
   flex-shrink: 0;
+  aspect-ratio: 1;
   border-radius: var(--radius-full);
   overflow: hidden;
   border: 1px solid var(--color-border);

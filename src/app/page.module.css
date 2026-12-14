@@ -2,7 +2,8 @@
   min-height: 100dvh;
   display: flex;
   justify-content: center;
-  padding: 3rem 1rem 4rem;
+  padding: 3rem max(1rem, env(safe-area-inset-right))
+    max(4rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
 }
 
 .container {
@@ -10,7 +11,7 @@
   max-width: var(--container-max);
   display: flex;
   flex-direction: column;
-  gap: 2.5rem;
+  gap: 2.25rem;
 }
 
 .header {
@@ -26,7 +27,6 @@
   font-size: 1.75rem;
   font-weight: 400;
   color: var(--color-text-0);
-  letter-spacing: -0.01em;
 }
 
 .subtitle {
@@ -42,11 +42,11 @@
 }
 
 .sectionLabel {
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font-size: 0.75rem;
+  font-weight: 600;
   color: var(--color-text-2);
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
 }
 
 .row {
@@ -58,8 +58,20 @@
 
 .profile {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.875rem;
+}
+
+.profileMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.profileTitleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
 }
 
 .profileName {
@@ -67,21 +79,49 @@
   font-weight: 600;
   color: var(--color-text-0);
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .profileRole {
   font-size: 0.875rem;
   color: var(--color-text-2);
+  overflow-wrap: anywhere;
 }
 
-.shadowGrid {
+.profileActions {
+  flex-shrink: 0;
+}
+
+.controlsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  gap: 0.875rem;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.75rem;
 }
 
-.shadowLabel {
+.switchRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
   font-size: 0.875rem;
-  font-weight: 500;
   color: var(--color-text-1);
+  cursor: pointer;
+}
+
+.popoverBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.popoverFooter {
+  display: flex;
+  justify-content: flex-end;
+}
+
+@media (max-width: 36rem) {
+  .controlsGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
